@@ -1,0 +1,25 @@
+{
+  "uygulama": "Finans Takip",
+  "gelistirici": "BASARAN İnc.",
+  "son_guncelleme": "2026-12-03",
+  "iletisim": "bxasaran09@gmail.com",
+  "veri_toplama": {
+    "kisisel_veri_toplanir_mi": false,
+    "ucuncu_taraflarla_paylasim": false,
+    "aciklama": "Finans Takip; isim, e-posta, konum veya kimlik bilgisi toplamaz, satmaz ve sunuculara aktarmaz."
+  },
+  "yerel_depolama": {
+    "konum": "Yalnızca kullanıcının cihazı (yerel veritabanı)",
+    "saklanan_veriler": [
+      "Portföy kayıtları",
+      "Harcama takibi verileri",
+      "Fiyat alarmları ve tema tercihleri"
+    ],
+    "veri_silme": "Kullanıcı dilediği zaman Uygulama Ayarları > Tüm Verileri Sil seçeneğiyle tüm verileri kalıcı olarak silebilir."
+  },
+  "izinler": {
+    "INTERNET": "Canlı döviz, altın ve kripto verilerini açık finans API'lerinden çekmek için kullanılır.",
+    "POST_NOTIFICATIONS": "İsteğe bağlıdır; yalnızca kullanıcının kurduğu fiyat alarmları için bildirim gönderir."
+  },
+  "yasal_uyari": "Finans Takip yalnızca bilgilendirme ve kişisel bütçe takibi amaçlıdır. Yatırım tavsiyesi vermez; banka, borsa veya kripto cüzdanı hizmeti sunmaz."
+}
