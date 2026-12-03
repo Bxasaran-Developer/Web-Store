@@ -7,55 +7,117 @@
   <style>
     body {
       margin: 0;
-      padding: 20px;
+      padding: 20px 14px;
       min-height: 100vh;
       background: radial-gradient(circle at top, #0c1f3d, #050b18);
-      font-family: 'Courier New', Consolas, monospace;
-      color: #00e5ff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #7dd3fc;
+      line-height: 1.7;
     }
     .card {
       max-width: 820px;
       margin: 0 auto;
-      background: rgba(8, 20, 42, 0.85);
+      background: rgba(8, 20, 42, 0.88);
       border: 1px solid rgba(0, 229, 255, 0.35);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 0 24px rgba(0, 229, 255, 0.15);
+      border-radius: 16px;
+      padding: 26px 22px;
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.14);
     }
     h1 {
       margin-top: 0;
-      font-size: 1.15rem;
-      letter-spacing: 0.5px;
-      color: #38bdf8;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
-      border-bottom: 1px solid rgba(0, 229, 255, 0.2);
-      padding-bottom: 10px;
-    }
-    pre {
-      margin: 0;
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-size: 0.9rem;
-      line-height: 1.55;
+      font-size: 1.35rem;
       color: #00e5ff;
-      text-shadow: 0 0 8px rgba(0, 229, 255, 0.45);
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.55);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.22);
+      padding-bottom: 12px;
+    }
+    .meta {
+      font-size: 0.88rem;
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.05rem;
+      color: #00e5ff;
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.35);
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+    p, li {
+      font-size: 0.95rem;
+      color: #bae6fd;
+      margin-top: 0;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    a {
+      color: #00e5ff;
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>FİNANS TAKİP // GİZLİLİK POLİTİKASI (JSON)</h1>
-    <pre id="json-view">Yükleniyor...</pre>
+    <h1>Finans Takip — Gizlilik Politikası</h1>
+    <div class="meta">
+      Geliştirici: BASARAN İnc. &nbsp;|&nbsp; Son Güncelleme: 3 Aralık 2026
+    </div>
+
+    <p>
+      BASARAN İnc. olarak geliştirdiğimiz <strong>Finans Takip</strong> uygulamasını kullanırken gizliliğinize en üst düzeyde önem veriyoruz. Bu Gizlilik Politikası, uygulamanın hangi verilere eriştiğini, bu verilerin nasıl saklandığını ve kullanıcı haklarınızı açık ve şeffaf bir şekilde açıklamak amacıyla hazırlanmıştır.
+    </p>
+
+    <h2>1. Toplanan ve Toplanmayan Veriler</h2>
+    <p>
+      Finans Takip, kullanıcılarından <strong>kişisel olarak tanımlanabilir hiçbir veri toplamaz</strong>. Uygulamayı kullanmak için hesap oluşturmanız, adınızı, telefon numaranızı, kimlik bilgilerinizi veya konumunuzu paylaşmanız gerekmez. Uygulama içindeki bilgileriniz hiçbir harici sunucuya gönderilmez, satılmaz ve üçüncü taraflarla paylaşılmaz.
+    </p>
+
+    <h2>2. Cihaz İçi Yerel Depolama</h2>
+    <p>
+      Uygulamada oluşturduğunuz tüm kişisel kayıtlar yalnızca kendi telefonunuzun yerel hafızasında (cihaz içi veritabanında) güvenli şekilde saklanır:
+    </p>
+    <ul>
+      <li>Portföyünüze eklediğiniz varlık miktarları ve maliyet kayıtları,</li>
+      <li>Gelir ve gider takibi için girdiğiniz harcama kalemleri,</li>
+      <li>Oluşturduğunuz hedef fiyat alarmları ve tema (karanlık/aydınlık mod) tercihleri.</li>
+    </ul>
+    <p>
+      Bu veriler üzerinde tam kontrol tamamen size aittir. Dilediğiniz zaman uygulama içindeki <strong>Ayarlar &gt; Tüm Verileri Sil</strong> seçeneğini kullanarak cihazınızdaki tüm kayıtları kalıcı olarak temizleyebilirsiniz. Uygulamayı cihazınızdan kaldırdığınızda da yerel veriler otomatik olarak silinir.
+    </p>
+
+    <h2>3. Uygulama İzinleri</h2>
+    <ul>
+      <li><strong>İnternet Erişimi (INTERNET):</strong> Yalnızca güncel döviz kurları, değerli metaller ve kripto para piyasa verilerini açık finans veri servislerinden cihazınıza çekmek için kullanılır.</li>
+      <li><strong>Bildirim İzni (POST_NOTIFICATIONS):</strong> Tamamen isteğe bağlıdır. Yalnızca sizin kurduğunuz fiyat alarmları tetiklendiğinde sizi haberdar etmek amacıyla kullanılır. İzin vermeseniz bile uygulamanın diğer tüm özellikleri sorunsuz çalışmaya devam eder.</li>
+    </ul>
+
+    <h2>4. Üçüncü Taraf Veri Sağlayıcıları</h2>
+    <p>
+      Finans Takip, canlı piyasa fiyatlarını ve geçmiş grafikleri göstermek için halka açık finans API servislerine anlık veri sorguları gönderir. Bu istekler sırasında sunuculara yalnızca istenen kur/varlık kodu iletilir; kişisel profilinize veya cihaz kimliğinize ait özel veriler paylaşılmaz.
+    </p>
+
+    <h2>5. Çocukların Gizliliği</h2>
+    <p>
+      Uygulamamız genel izleyici kitlesine yönelik olup 13 yaşın altındaki çocuklardan bilerek herhangi bir kişisel veri toplamaz ve işlemeye tabi tutmaz.
+    </p>
+
+    <h2>6. Finansal Sorumluluk Reddi (Yasal Uyarı)</h2>
+    <p>
+      Finans Takip yalnızca bilgilendirme, piyasa takibi ve kişisel bütçe yönetimi amacıyla sunulmaktadır. Uygulamada yer alan fiyatlar, grafikler ve hesaplamalar kesinlikle <strong>yatırım tavsiyesi niteliği taşımaz</strong>. Finans Takip bir banka, aracı kurum, döviz bürosu veya kripto para cüzdanı değildir ve uygulama üzerinden gerçek para transferi ya da alım-satım işlemi yapılmaz.
+    </p>
+
+    <h2>7. Politika Güncellemeleri ve İletişim</h2>
+    <p>
+      Uygulamaya yeni özellikler eklendikçe bu Gizlilik Politikası güncellenebilir. Güncel sürüm her zaman bu sayfada yayınlanır. Gizlilik politikamız veya uygulamanın işleyişi hakkında her türlü soru, görüş ve talebiniz için bizimle iletişime geçebilirsiniz:
+    </p>
+    <p>
+      <strong>E-posta:</strong> <a href="mailto:bxasaran09@gmail.com">bxasaran09@gmail.com</a><br />
+      <strong>Geliştirici:</strong> BASARAN İnc.
+    </p>
   </div>
-  <script>
-    fetch('./finans-takip-policy.json')
-      .then(r => r.json())
-      .then(data => {
-        document.getElementById('json-view').textContent = JSON.stringify(data, null, 2);
-      })
-      .catch(() => {
-        document.getElementById('json-view').textContent = 'finans-takip-policy.json yüklenemedi.';
-      });
-  </script>
 </body>
 </html>
