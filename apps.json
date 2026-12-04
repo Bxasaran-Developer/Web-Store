@@ -13,17 +13,17 @@
     "featured": true
   },
   {
-    "name": "Yakında Yayında",
-    "category": "Yakında Yayında",
-    "version": "Son Sürüm",
-    "size": "18 MB",
-    "description": "Cihazınızdaki dosyaları hızlı ve güvenli yönetin.",
-    "downloadUrl": "basaran_logo.png",
-    "iconUrl": "images/logo/app.logo",
+    "name": "Finans Takip",
+    "category": "Finans",
+    "version": "1.0",
+    "size": "26 MB",
+    "description": "Altın, döviz ve kripto kurlarını anlık takip edin; portföyünüzü, bütçenizi ve fiyat alarmlarınızı tek yerden kolayca yönetin.",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.bxasaran.ftakip",
+    "iconUrl": "images/logo/finanstakiplogo.png",
     "screenshots": [
       "images/screenshots/ekran_goruntuleri.png"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "name": "Yakında Yayında",
