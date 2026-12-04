@@ -1,2 +1,2 @@
 # Web-Store
-Bxasaran resmi uygulama web sitesi.
+BASARAN İnc. Resmi Uygulama Deposu.
