@@ -1,24 +1,12 @@
 [
   {
-    "name": "Smart Light",
-    "category": "Araçlar",
-    "version": "v1.0",
-    "size": "4 MB",
-    "description": "Smart Light, flaş ışığını ve flaş hızını Android Hızlı Ayarlar (Quick Settings) paneli üzerinden hızlıca kontrol etmenizi sağlayan pratik bir el feneri uygulamasıdır.",
-    "downloadUrl": "App/Smart_Light.v1.0.apk",
-    "iconUrl": "images/logo/Smart_Light.png",
-    "screenshots": [
-      "images/screenshots/null"
-    ],
-    "featured": true
-  },
-  {
     "name": "Finans Takip",
     "category": "Finans",
     "version": "v1.0",
     "size": "26 MB",
     "description": "Altın, döviz ve kripto kurlarını anlık takip edin; portföyünüzü, bütçenizi ve fiyat alarmlarınızı tek yerden kolayca yönetin.",
-    "downloadUrl": "https://play.google.com/store/apps/details?id=com.bxasaran.ftakip",
+    "apkUrl": null,
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.bxasaran.ftakip",
     "iconUrl": "images/logo/finanstakiplogo.png",
     "screenshots": [
       "images/screenshots/1_Markets.png",
@@ -30,12 +18,27 @@
     "featured": true
   },
   {
+    "name": "Smart Light",
+    "category": "Araçlar",
+    "version": "v1.0",
+    "size": "4 MB",
+    "description": "Smart Light, flaş ışığını ve flaş hızını Android Hızlı Ayarlar (Quick Settings) paneli üzerinden hızlıca kontrol etmenizi sağlayan pratik bir el feneri uygulamasıdır.",
+    "apkUrl": "App/Smart_Light.v1.0.apk",
+    "playStoreUrl": null,
+    "iconUrl": "images/logo/Smart_Light.png",
+    "screenshots": [
+      "images/screenshots/null"
+    ],
+    "featured": true
+  },
+  {
     "name": "Yakında Yayında",
     "category": "Yakında Yayında",
     "version": "16.0",
     "size": "25 MB",
     "description": "Televizyon ve medya içeriklerini yüksek kalitede takip edebileceğiniz özel medya oynatıcı uygulaması.",
-    "downloadUrl": "basaran_logo.png",
+    "apkUrl": null,
+    "playStoreUrl": null,
     "iconUrl": "images/logo/app.logo",
     "screenshots": [
       "images/screenshots/ekran_goruntuleri.png"
