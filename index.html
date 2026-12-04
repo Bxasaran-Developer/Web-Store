@@ -185,7 +185,8 @@
             flex-direction: column;
             align-items: center;
             gap: 8px;
-            cursor: pointer;
+            cursor: grab;
+            touch-action: none;
             user-select: none;
             transition: transform 0.25s ease;
         }
@@ -637,7 +638,7 @@
         }
 
         .modal-title {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 700;
             color: #ffffff;
         }
@@ -654,6 +655,19 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .policy-body p {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        .policy-body h4 {
+            font-size: 0.92rem;
+            color: #60a5fa;
+            margin: 14px 0 6px;
         }
 
         .detail-hero {
@@ -799,21 +813,21 @@
         </div>
 
         <div class="splash-nav">
-            <button class="splash-pill" onclick="openInfoModal('Güvenliğiniz İçin', 'Tüm uygulamalarımız açık kaynaklı standartlarda ve kullanıcı gizliliğini koruyacak şekilde geliştirilmektedir.')">
+            <button class="splash-pill" onclick="openPolicyModal('security')">
                 <span class="pill-left">
                     <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                     Güvenliğiniz İçin
                 </span>
                 <svg class="pill-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
-            <button class="splash-pill" onclick="openInfoModal('Gizlilik Politikamız', 'Uygulamalarımız kişisel verilerinizi sunuculara aktarmaz ve üçüncü taraflarla paylaşmaz.')">
+            <button class="splash-pill" onclick="openPolicyModal('privacy')">
                 <span class="pill-left">
                     <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                     Gizlilik Politikamız
                 </span>
                 <svg class="pill-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
-            <button class="splash-pill" onclick="openInfoModal('Hakkımızda & Gelir Politikası', 'BASARAN İnc. olarak modern, hızlı ve kullanıcı dostu Android uygulamaları geliştiriyoruz.')">
+            <button class="splash-pill" onclick="openPolicyModal('about')">
                 <span class="pill-left">
                     <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     Hakkımızda & Gelir Politikası
@@ -822,8 +836,8 @@
             </button>
         </div>
 
-        <div class="bottom-drawer-handle" onclick="openStore()">
-            <div class="bottom-drawer-text">Uygulamalar için dokunun</div>
+        <div id="bottomDrawerHandle" class="bottom-drawer-handle" onclick="openStore()">
+            <div class="bottom-drawer-text">Uygulamalar için yukarı kaydırın</div>
             <svg class="bottom-drawer-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
         </div>
     </div>
@@ -853,7 +867,7 @@
         </div>
     </div>
 
-    <!-- UYGULAMA DETAY / BİLGİ MODALI -->
+    <!-- UYGULAMA DETAY / POLİTİKA MODALI -->
     <div id="modalOverlay" class="modal-overlay" onclick="closeModal(event)">
         <div class="modal-box" onclick="event.stopPropagation()">
             <div class="modal-header">
@@ -878,14 +892,65 @@
         let activeCategory = 'Tümü';
         let toastTimer = null;
 
+        const POLICIES = {
+            security: {
+                title: 'Güvenliğiniz İçin',
+                html: `
+                    <div class="policy-body">
+                        <p>Bxasaran Store üzerinde listelenen tüm Android uygulamaları yayınlanmadan önce temel güvenlik, izin ve kararlılık kontrollerinden geçirilir.</p>
+                        <h4>Gereksiz İzin Yok</h4>
+                        <p>Uygulamalarımız yalnızca temel işlevleri için gereken minimum izinleri ister; rehber, konum veya özel dosyalarınıza izinsiz erişim talep etmez.</p>
+                        <h4>Doğrulanmış Kaynaklar</h4>
+                        <p>Paylaşılan APK ve Google Play Store bağlantıları doğrudan BASARAN İnc. tarafından yayınlanan resmi sürümlere aittir.</p>
+                    </div>
+                `
+            },
+            privacy: {
+                title: 'Gizlilik Politikamız',
+                html: `
+                    <div class="policy-body">
+                        <p>Kullanıcı gizliliği temel önceliğimizdir. Uygulamalarımız ve web mağazamız sizden zorunlu üyelik, ad-soyad veya telefon numarası talep etmez.</p>
+                        <h4>Cihaz İçi Depolama</h4>
+                        <p>Finans Takip ve diğer araçlarımızdaki kişisel ayarlarınız, portföy veya takip kayıtlarınız harici sunuculara aktarılmadan yalnızca kendi cihazınızda saklanır.</p>
+                        <h4>Üçüncü Taraf Hizmetler</h4>
+                        <p>Google Play üzerinden sunulan sürümlerde yalnızca açık finans veri API'leri, Google Play Faturalandırma ve isteğe bağlı AdMob ödüllü reklam servisleri kullanılabilir.</p>
+                    </div>
+                `
+            },
+            about: {
+                title: 'Hakkımızda & Gelir Politikası',
+                html: `
+                    <div class="policy-body">
+                        <p><strong>BASARAN İnc.</strong> olarak günlük hayatı kolaylaştıran, sade, hızlı ve modern Android uygulamaları geliştiriyoruz.</p>
+                        <h4>Şeffaf Gelir Modeli</h4>
+                        <p>Uygulamalarımızın temel özellikleri tamamen ücretsiz sunulur. Geliştirme ve bakım maliyetlerini karşılamak adına yalnızca kullanıcıyı rahatsız etmeyen ödüllü reklam ("Reklam İzle ve Aç") veya isteğe bağlı Google Play abonelik paketleri yer alabilir.</p>
+                        <p><strong>İletişim:</strong> bxasaran09@gmail.com</p>
+                    </div>
+                `
+            }
+        };
+
         function openStore() {
             document.getElementById('splashScreen').classList.add('slide-up');
         }
 
-        // Tek tıklama ile ana menüye dönüş
         function backToSplash() {
             document.getElementById('splashScreen').classList.remove('slide-up');
         }
+
+        (function setupSwipe() {
+            const splash = document.getElementById('splashScreen');
+            let startY = 0;
+            splash.addEventListener('touchstart', e => {
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+            splash.addEventListener('touchend', e => {
+                const endY = e.changedTouches[0].clientY;
+                if (startY - endY > 45) {
+                    openStore();
+                }
+            }, { passive: true });
+        })();
 
         function showToast(message) {
             const toast = document.getElementById('toastNotification');
@@ -941,9 +1006,11 @@
             window.open(url, '_blank', 'noopener,noreferrer');
         }
 
-        function openInfoModal(title, text) {
-            document.getElementById('modalTitle').textContent = title;
-            document.getElementById('modalBody').innerHTML = `<p class="detail-desc">${text}</p>`;
+        function openPolicyModal(key) {
+            const p = POLICIES[key];
+            if (!p) return;
+            document.getElementById('modalTitle').textContent = p.title;
+            document.getElementById('modalBody').innerHTML = p.html;
             document.getElementById('modalOverlay').classList.add('active');
         }
 
@@ -1001,7 +1068,6 @@
         function renderStore() {
             const query = document.getElementById('searchInput').value.trim().toLowerCase();
 
-            // Öne Çıkanlar
             const featured = allApps.filter(a => a.featured);
             document.getElementById('featuredContainer').innerHTML = featured.map(app => {
                 const idx = allApps.indexOf(app);
@@ -1017,13 +1083,11 @@
                 `;
             }).join('');
 
-            // Kategoriler
             const cats = ['Tümü', ...new Set(allApps.map(a => a.category).filter(Boolean))];
             document.getElementById('categoriesContainer').innerHTML = cats.map(c => `
                 <button class="cat-chip ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>
             `).join('');
 
-            // Filtrelenmiş Liste
             const filtered = allApps.filter(app => {
                 const matchCat = activeCategory === 'Tümü' || app.category === activeCategory;
                 const matchQuery = !query || (app.name || '').toLowerCase().includes(query) || (app.description || '').toLowerCase().includes(query);
@@ -1063,7 +1127,8 @@
         fetch('./apps.json')
             .then(r => r.json())
             .then(data => {
-                allApps = Array.isArray(data) ? data : [];
+                const list = Array.isArray(data) ? data : [];
+                allApps = list.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'tr'));
                 renderStore();
             })
             .catch(() => {
