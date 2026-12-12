@@ -1,0 +1,11 @@
+{
+  "appName": "Neon QR",
+  "packageName": "com.bxasaran.neonqr",
+  "developer": "BASARAN İnc.",
+  "lastUpdated": "2026-12-12",
+  "privacyPolicyUrl": "https://bxasaran-developer.github.io/neon-qr-privacy.html",
+  "usesAds": true,
+  "adProvider": "Google AdMob",
+  "hasInAppPurchasesOrSubscriptions": true,
+  "collectsPersonalDataDirectly": false
+}
